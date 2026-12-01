@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misbah's Birthday 🎂</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#171b45;--blue:#536dfe;--pink:#ff5c9a;--yellow:#ffdc5e;--mint:#61e6c2;--paper:#fffaf0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--navy);font-family:Nunito,sans-serif;overflow-x:hidden}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:15px max(5%,calc((100% - 1100px)/2));background:var(--navy);color:white;position:sticky;top:0;z-index:10}
+.brand{font:700 1.2rem Fredoka}.brand span{color:var(--yellow)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:800}nav a:hover{color:var(--yellow)}
+.hero{min-height:660px;display:grid;place-items:center;text-align:center;padding:65px 20px 90px;position:relative;isolation:isolate;background:var(--blue);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1}.hero:before{width:430px;height:430px;background:var(--pink);left:-130px;top:-170px}.hero:after{width:360px;height:360px;background:var(--mint);right:-100px;bottom:-160px}
+.hero-inner{max-width:760px}.pill{display:inline-block;background:var(--yellow);padding:8px 17px;border-radius:30px;font-size:.78rem;font-weight:1000;letter-spacing:1.5px;text-transform:uppercase;transform:rotate(-2deg)}
+h1,h2,h3{font-family:Fredoka,sans-serif}h1{font-size:clamp(4rem,12vw,8rem);line-height:.88;margin:24px 0 15px;color:white;text-shadow:6px 7px 0 var(--navy);letter-spacing:-3px}h1 em{font-style:normal;color:var(--yellow);display:block;-webkit-text-stroke:2px var(--navy)}
+.hero p{font-size:1.15rem;font-weight:800;max-width:540px;margin:25px auto;color:white;line-height:1.6}
+.btn{display:inline-block;border:3px solid var(--navy);background:var(--yellow);color:var(--navy);padding:14px 24px;border-radius:14px;font:800 1rem Nunito;cursor:pointer;box-shadow:5px 5px 0 var(--navy);transition:.15s;text-decoration:none}.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--navy)}.btn.pink{background:var(--pink);color:white}.btn.white{background:white}
+.floaty{position:absolute;font-size:clamp(2rem,5vw,4rem);animation:bob 3s ease-in-out infinite}.f1{left:9%;top:22%}.f2{right:11%;top:20%;animation-delay:.7s}.f3{left:15%;bottom:13%;animation-delay:1s}.f4{right:15%;bottom:13%;animation-delay:.3s}@keyframes bob{50%{transform:translateY(-17px) rotate(8deg)}}
+section{max-width:1050px;margin:auto;padding:82px 22px}.section-head{text-align:center;margin-bottom:32px}.kicker{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:1000;color:#ec4386}.section-head h2{font-size:clamp(2.4rem,6vw,4rem);margin:6px 0}.section-head p{color:#5c6084;font-weight:700}
+.countdown{background:var(--yellow);border:3px solid var(--navy);border-radius:24px;padding:23px;max-width:680px;margin:-42px auto 0;position:relative;z-index:2;box-shadow:8px 8px 0 var(--navy);text-align:center}.countdown strong{font:600 1.6rem Fredoka}.countdown small{display:block;font-weight:800;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.tile{border:3px solid var(--navy);border-radius:22px;padding:23px;box-shadow:6px 6px 0 var(--navy);min-height:180px;cursor:pointer;transition:.18s}.tile:hover{transform:translateY(-5px) rotate(-1deg)}.tile:nth-child(1){background:#ffd4e5}.tile:nth-child(2){background:#d9ddff}.tile:nth-child(3){background:#c8f6e9}.tile .emoji{font-size:2.6rem}.tile h3{font-size:1.35rem;margin:8px 0}.tile p{font-weight:700;line-height:1.5;margin:0}.tap{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-top:12px}
+.arcade{background:var(--navy);color:white;max-width:none;padding:80px 22px}.arcade-inner{max-width:1050px;margin:auto}.arcade .section-head p{color:#d8dcff}.arcade .section-head h2{color:var(--yellow)}.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.game{background:#272d65;border:2px solid #6975c8;border-radius:24px;padding:24px;text-align:center}.game h3{font-size:1.6rem;margin:5px}.game p{color:#d8dcff;font-weight:700}.answers{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:17px 0}.answer{border:2px solid #929bea;background:#343c7b;color:white;padding:10px 14px;border-radius:12px;font:800 .9rem Nunito;cursor:pointer}.answer:hover,.answer:focus{background:var(--pink);border-color:white}.result{min-height:28px;color:var(--yellow);font-weight:900}
+#balloonArea{height:190px;position:relative;overflow:hidden;background:#1b214f;border-radius:18px;margin-top:12px}.balloon{position:absolute;bottom:-65px;font-size:2.6rem;cursor:pointer;animation:rise 4.5s linear forwards;user-select:none}@keyframes rise{to{transform:translateY(-270px) rotate(18deg);opacity:.3}}
+.score{font-weight:900;color:var(--mint)}
+.note{background:var(--pink);border:3px solid var(--navy);border-radius:28px;padding:35px;box-shadow:8px 8px 0 var(--navy);text-align:center;max-width:760px;margin:auto}.note h2{font-size:2.7rem;margin:0 0 10px}.note p{font-weight:800;line-height:1.8}.note .hidden{display:none;background:white;border-radius:18px;padding:20px;margin-top:20px}
+.footer{background:var(--navy);color:white;text-align:center;padding:30px 15px;font-weight:800}.footer span{color:var(--yellow)}
+.confetti{position:fixed;top:-20px;z-index:30;pointer-events:none;font-size:20px;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:.2}}
+@media(max-width:700px){.topbar{align-items:flex-start;gap:10px;flex-direction:column}nav{gap:12px}.hero{min-height:590px}.cards{grid-template-columns:1fr}.game-grid{grid-template-columns:1fr}.floaty{opacity:.75}.countdown{margin:-35px 18px 0}.tile{min-height:unset}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<div class="brand">🎉 MISBAH'S <span>BIRTHDAY</span></div>
+<nav>
+<a href="#surprises">SURPRISES</a>
+<a href="#arcade">GAMES</a>
+<a href="#wish">BIRTHDAY NOTE</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="floaty f1">🎈</div>
+<div class="floaty f2">🎂</div>
+<div class="floaty f3">⭐</div>
+<div class="floaty f4">🎁</div>
+<div class="hero-inner">
+<span class="pill">IT'S YOUR DAY!</span>
+<h1>HAPPY<br><em>BIRTHDAY</em>MISBAH!</h1>
+<p>Today’s plan: cake, laughs, good vibes and absolutely no boring stuff. Let the birthday madness begin! 🥳</p>
+<a class="btn" href="#surprises">LET'S PARTY ↓</a>
+</div>
+</section>
+
+<div class="countdown">
+<strong>🎊 Birthday mode: ACTIVATED 🎊</strong>
+<small>Official permission granted to eat extra cake today.</small>
+</div>
+
+<section id="surprises">
+<div class="section-head">
+<div class="kicker">A little birthday chaos</div>
+<h2>Pick a surprise 🎁</h2>
+<p>Tap the cards and see what you get.</p>
+</div>
+
+<div class="cards">
+<article class="tile" onclick="reveal(this,'Your birthday mission: have fun, take pictures and make today count! 📸')">
+<div class="emoji">📸</div>
+<h3>Birthday Mission</h3>
+<p>Tap to reveal your mission.</p>
+<div class="tap">TAP TO OPEN ↗</div>
+</article>
+
+<article class="tile" onclick="reveal(this,'Your official birthday forecast: 100% chance of cake with scattered laughter. 🍰')">
+<div class="emoji">🌤️</div>
+<h3>Today's Forecast</h3>
+<p>What do the birthday stars say?</p>
+<div class="tap">TAP TO OPEN ↗</div>
+</article>
+
+<article class="tile" onclick="reveal(this,'Achievement unlocked: survived another year of everyone asking your age. 🏆')">
+<div class="emoji">🏆</div>
+<h3>Achievement Unlocked</h3>
+<p>Claim your birthday title.</p>
+<div class="tap">TAP TO OPEN ↗</div>
+</article>
+</div>
+</section>
+
+<div class="arcade" id="arcade">
+<div class="arcade-inner">
+<div class="section-head">
+<div class="kicker" style="color:var(--mint)">The birthday arcade</div>
+<h2>GAME TIME! 🕹️</h2>
+<p>Two quick games. No homework, no stress.</p>
+</div>
+
+<div class="game-grid">
+<div class="game">
+<div style="font-size:2.5rem">🧁</div>
+<h3>Birthday Quiz</h3>
+<p>What is the most important birthday item?</p>
+<div class="answers">
+<button class="answer" onclick="quiz(this,false)">A notebook 📓</button>
+<button class="answer" onclick="quiz(this,true)">CAKE 🎂</button>
+<button class="answer" onclick="quiz(this,false)">A calculator 🧮</button>
+</div>
+<div class="result" id="quizResult"></div>
+</div>
+
+<div class="game">
+<div style="font-size:2.5rem">🎈</div>
+<h3>Pop the Balloons</h3>
+<p>Pop as many balloons as you can before time runs out!</p>
+<div class="score">Score: <span id="score">0</span> · Time: <span id="time">15</span>s</div>
+<button class="btn pink" id="startGame" onclick="startBalloons()">START GAME</button>
+<div id="balloonArea"></div>
+<div class="result" id="balloonResult"></div>
+</div>
+</div>
+
+<div class="game" style="margin-top:20px">
+<div class="big">🎡</div>
+<h3>Game 3: Lucky Spin Wheel</h3>
+<p>Spin the wheel and reveal your totally official birthday prediction!</p>
+<div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:18px 0">
+<div id="luckyWheel" style="width:155px;height:155px;border-radius:50%;border:6px solid white;background:conic-gradient(#ff5c9a 0 60deg,#ffdc5e 60deg 120deg,#61e6c2 120deg 180deg,#536dfe 180deg 240deg,#c7a4ff 240deg 300deg,#ffad59 300deg 360deg);display:grid;place-items:center;font-weight:1000;color:#171b45;transition:transform 2s cubic-bezier(.12,.75,.12,1)">SPIN!</div>
+<div>
+<button class="btn" onclick="spinBirthdayWheel()">SPIN THE WHEEL ↻</button>
+<div id="wheelMessage" class="result" style="margin-top:12px"></div>
+</div>
+</div>
+</div>
+
+<div class="game" style="margin-top:20px">
+<div class="big">🧠</div>
+<h3>Game 4: Memory Match</h3>
+<p>Flip the tiles and match all four birthday pairs.</p>
+<div id="birthdayMemory" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:18px auto"></div>
+<div id="memoryMessage" class="result">Pairs found: 0 / 4</div>
+</div>
+
+<div class="game" style="margin-top:20px">
+<div class="big">🔐</div>
+<h3>Bonus Game: Secret Surprise</h3>
+<p>Tap the mystery box to unlock a bonus birthday message.</p>
+<button class="btn alt" onclick="revealBirthdayBonus(this)">🎁 UNLOCK SECRET</button>
+<div id="birthdayBonus" class="result" style="margin-top:12px"></div>
+</div>
+
+</div>
+</div>
+
+<section id="wish">
+<div class="note">
+<div style="font-size:3rem">💌</div>
+<h2>A Birthday Note</h2>
+<p>Wishing you a very happy birthday, Misbah! May the coming year bring you happiness, success, good health, new experiences and lots of reasons to celebrate... Have an amazing day, enjoy every bit of it and save some cake! 🎂 
+Wishing you a day full of laughter, happiness, surprises and all your favourite things... May this new year of your life bring endless opportunities, exciting adventures, success and countless beautiful memories...
+Keep smiling, keep shining, and never lose your crazy side! 😂 May all your little wishes come true and may life always give you reasons to celebrate...
+Enjoy your day to the fullest, eat lots of cake and make unforgettable memories!
+Happiest Birthday once again! 🥳💗</p>
+<button class="btn white" onclick="document.getElementById('extraWish').classList.toggle('hidden')">ONE LAST SURPRISE ✨</button>
+<div class="hidden" id="extraWish">
+<h3>🎉 BONUS WISH 🎉</h3>
+<p>May your problems be short, your holidays long, your Wi-Fi strong and your cake slice HUGE. 😂</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+HAVE A BLESSED DAY, MISBAH! <span>🎂🎈🎉</span><br>
+<small> by Alisha</small>
+</footer>
+
+<script>
+function confetti(n=45){
+const bits=['🎉','✨','🎊','⭐','💛','🎈'];
+for(let i=0;i<n;i++){
+let e=document.createElement('span');
+e.className='confetti';
+e.textContent=bits[Math.floor(Math.random()*bits.length)];
+e.style.left=Math.random()*100+'vw';
+e.style.animationDuration=(2+Math.random()*2)+'s';
+e.style.animationDelay=Math.random()*.7+'s';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),4500);
+}
+}
+
+function reveal(card,msg){
+let p=card.querySelector('p');
+p.textContent=msg;
+card.querySelector('.tap').textContent='SURPRISE UNLOCKED ✓';
+confetti(12);
+}
+
+function quiz(btn,correct){
+document.querySelectorAll('.game .answer').forEach(x=>x.style.background='#343c7b');
+btn.style.background='#ff5c9a';
+document.getElementById('quizResult').textContent=correct?'CORRECT! CAKE IS ALWAYS THE ANSWER. 🍰':'Wrong answer. Please reconsider your birthday priorities. 😂';
+if(correct)confetti(25);
+}
+
+let score=0,remaining=15,spawnTimer=null,clockTimer=null,playing=false;
+
+function startBalloons(){
+if(playing)return;
+playing=true;
+score=0;
+remaining=15;
+document.getElementById('score').textContent=score;
+document.getElementById('time').textContent=remaining;
+document.getElementById('balloonResult').textContent='GO GO GO!';
+document.getElementById('balloonArea').innerHTML='';
+document.getElementById('startGame').disabled=true;
+
+spawnTimer=setInterval(()=>{
+if(!playing)return;
+let b=document.createElement('span');
+b.className='balloon';
+b.textContent=['🎈','🎈','🎈','💛'][Math.floor(Math.random()*4)];
+b.style.left=(Math.random()*88)+'%';
+b.style.animationDuration=(2.6+Math.random()*1.7)+'s';
+b.onclick=()=>{
+if(!playing)return;
+score++;
+document.getElementById('score').textContent=score;
+b.remove();
+};
+document.getElementById('balloonArea').appendChild(b);
+setTimeout(()=>b.remove(),4800);
+},420);
+
+clockTimer=setInterval(()=>{
+remaining--;
+document.getElementById('time').textContent=remaining;
+if(remaining<=0){
+clearInterval(clockTimer);
+clearInterval(spawnTimer);
+playing=false;
+document.getElementById('startGame').disabled=false;
+document.getElementById('balloonResult').textContent='TIME! You popped '+score+' balloons. '+(score>=15?'Balloon champion! 🏆':'Not bad — birthday skills loading! 😎');
+if(score>=15)confetti(35);
+}
+},1000);
+}
+
+window.addEventListener('load',()=>setTimeout(()=>confetti(55),350));
+
+let birthdayWheelSpun=false;
+
+function spinBirthdayWheel(){
+if(birthdayWheelSpun)return;
+birthdayWheelSpun=true;
+const wheel=document.getElementById('luckyWheel');
+wheel.style.transform='rotate('+(1440+Math.floor(Math.random()*360))+'deg)';
+
+const wishes=[
+'A surprise good-news moment is coming! ✨',
+'Your snack luck is officially upgraded. 🍟',
+'A fun new adventure is waiting. 🧭',
+'Big wins are loading... 🏆',
+'More laughter, less stress. 😎',
+'The birthday cake supply will never end. 🎂'
+];
+
+setTimeout(()=>{
+document.getElementById('wheelMessage').textContent=wishes[Math.floor(Math.random()*wishes.length)];
+birthdayWheelSpun=false;
+},2100);
+}
+
+let memoryIcons=['🎂','🎈','⭐','🎁','🎂','🎈','⭐','🎁'];
+memoryIcons.sort(()=>Math.random()-.5);
+
+let memoryFirst=null,memoryLock=false,memoryPairs=0;
+const memoryBoard=document.getElementById('birthdayMemory');
+
+memoryIcons.forEach(icon=>{
+const tile=document.createElement('button');
+tile.className='answer';
+tile.style.minHeight='54px';
+tile.style.fontSize='1.25rem';
+tile.textContent='?';
+tile.dataset.icon=icon;
+
+tile.onclick=()=>{
+if(memoryLock||tile.classList.contains('matched')||tile===memoryFirst)return;
+
+tile.textContent=icon;
+
+if(!memoryFirst){
+memoryFirst=tile;
+return;
+}
+
+if(memoryFirst.dataset.icon===icon){
+memoryFirst.classList.add('matched');
+tile.classList.add('matched');
+memoryPairs++;
+memoryFirst=null;
+
+document.getElementById('memoryMessage').textContent='Pairs found: '+memoryPairs+' / 4';
+
+if(memoryPairs===4){
+document.getElementById('memoryMessage').textContent='Perfect match! Memory master unlocked! 🏆';
+confetti(30);
+}
+}else{
+memoryLock=true;
+const first=memoryFirst;
+memoryFirst=null;
+
+setTimeout(()=>{
+first.textContent='?';
+tile.textContent='?';
+memoryLock=false;
+},750);
+}
+};
+
+memoryBoard.appendChild(tile);
+});
+
+function revealBirthdayBonus(button){
+button.disabled=true;
+document.getElementById('birthdayBonus').textContent='BONUS UNLOCKED: May your cake be huge, your pictures turn out perfect and all your plans go amazingly well! 😂🎂';
+confetti(35);
+}
+</script>
+
+</body>
+</html>
